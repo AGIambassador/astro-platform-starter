@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const photoGalleries = [
+    {
+        id: 1,
+        title: "Protest Series - Location Name",
+        date: "2020-MM-DD",
+        description: "Description of the photo series",
+        photos: [
+            {
+                src: "/images/photo1.jpg",
+                alt: "Description of photo 1",
+                caption: "Caption for photo 1"
+            },
+            {
+                src: "/images/photo2.jpg",
+                alt: "Description of photo 2",
+                caption: "Caption for photo 2"
+            },
+            {
+                src: "/images/photo3.jpg",
+                alt: "Description of photo 3",
+                caption: "Caption for photo 3"
+            },
+        ]
+    },
+];
+---
+
+<Layout title="Photo Gallery - Anti-Lockdown Protest Coverage">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="mb-8 text-4xl font-bold text-center">Photo Gallery</h1>
+        <p class="mb-12 text-xl text-center">
+            Thousands of photos documenting anti-lockdown protests between 2020-2022
+        </p>
+
+        <div class="space-y-16">
+            {photoGalleries.map((gallery) => (
+                <article class="bg-white/5 rounded-lg p-6">
+                    <h2 class="text-2xl font-semibold mb-2">{gallery.title}</h2>
+                    <p class="text-sm text-gray-400 mb-4">Date: {gallery.date}</p>
+                    <p class="mb-6">{gallery.description}</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        {gallery.photos.map((photo) => (
+                            <div class="bg-white/5 rounded-lg overflow-hidden group cursor-pointer">
+                                <div class="aspect-square overflow-hidden">
+                                    <img
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    />
+                                </div>
+                                <div class="p-3">
+                                    <p class="text-sm text-gray-300">{photo.caption}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div class="border-t border-white/10 pt-6">
+                        <h3 class="text-lg font-semibold mb-3">Comments on this gallery</h3>
+                        <div class="space-y-4 mb-4">
+                            <div class="bg-white/5 rounded p-4">
+                                <p class="text-sm text-gray-400 mb-2">Example Comment User - Date</p>
+                                <p>This is where comments will appear. You can add a comment system using services like Disqus, Giscus (GitHub Discussions), or build a custom solution with Netlify Forms or Functions.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <form class="space-y-3" data-netlify="true" name={`gallery-${gallery.id}-comments`} method="POST">
+                                <input type="hidden" name="form-name" value={`gallery-${gallery.id}-comments`} />
+                                <input type="hidden" name="gallery-id" value={gallery.id} />
+                                <input
+                                    type="text"
+                                    name="name"
+                                    placeholder="Your name"
+                                    required
+                                    class="w-full px-4 py-2 bg-white/10 rounded border border-white/20 focus:border-white/40 outline-none"
+                                />
+                                <textarea
+                                    name="comment"
+                                    placeholder="Your comment"
+                                    required
+                                    rows="3"
+                                    class="w-full px-4 py-2 bg-white/10 rounded border border-white/20 focus:border-white/40 outline-none"
+                                ></textarea>
+                                <button type="submit" class="btn">Post Comment</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            ))}
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-400 mb-4">
+                To add your photos: Upload images to <code class="text-sm bg-white/10 px-2 py-1 rounded">/public/images/</code>
+                and update the photoGalleries array in <code class="text-sm bg-white/10 px-2 py-1 rounded">/src/pages/photos.astro</code>
+            </p>
+            <a href="/" class="btn">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('.group');
+            images.forEach((img) => {
+                img.addEventListener('click', () => {
+                    const imgElement = img.querySelector('img');
+                    if (imgElement) {
+                        window.open(imgElement.src, '_blank');
+                    }
+                });
+            });
+        });
+    </script>
+</Layout>
